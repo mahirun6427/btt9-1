@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Website giới thiệu dự án HTML5 - Responsive Web Project">
+
+    <title>My HTML5 Project</title>
+
+    <style>
+        /* =========================================
+           RESET
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            background: #f5f7fb;
+            color: #222;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           DARK MODE
+        ========================================= */
+        body.dark {
+            background: #111827;
+            color: #f3f4f6;
+        }
+
+        body.dark header {
+            background: #020617;
+        }
+
+        body.dark .card,
+        body.dark .feature,
+        body.dark .contact-box,
+        body.dark .project-info {
+            background: #1f2937;
+            color: #f3f4f6;
+        }
+
+        body.dark footer {
+            background: #020617;
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #172554;
+            color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 15px 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        #themeButton {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+        .hero {
+            min-height: 80vh;
+            padding: 80px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(23, 37, 84, 0.85),
+                    rgba(30, 64, 175, 0.85)
+                ),
+                linear-gradient(135deg, #2563eb, #7c3aed);
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #60a5fa;
+            color: #0f172a;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background: #93c5fd;
+        }
+
+        /* =========================================
+           GENERAL SECTION
+        ========================================= */
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 70px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        body.dark .section-title h2 {
+            color: #60a5fa;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        body.dark .section-title p {
+            color: #cbd5e1;
+        }
+
+        /* =========================================
+           ABOUT
+        ========================================= */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about-image {
+            min-height: 300px;
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            font-size: 5rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           FEATURES
+        ========================================= */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #2563eb;
+        }
+
+        /* =========================================
+           GALLERY
+        ========================================= */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 220px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* =========================================
+           LIGHTBOX
+        ========================================= */
+        .lightbox {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+
+            background: rgba(0, 0, 0, 0.9);
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 10px;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+
+            color: white;
+            font-size: 40px;
+            background: none;
+            border: none;
+        }
+
+        /* =========================================
+           PROJECT INFO
+        ========================================= */
+        .project-info {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-info ul {
+            margin: 20px 0 0 25px;
+        }
+
+        .project-info li {
+            margin-bottom: 10px;
+        }
+
+        /* =========================================
+           CONTACT
+        ========================================= */
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+
+            border: 2px solid #dbeafe;
+            border-radius: 8px;
+
+            font-size: 1rem;
+            background: transparent;
+            color: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            border: none;
+            background: #2563eb;
+            color: white;
+
+            padding: 13px 25px;
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .submit-button:hover {
+            background: #1d4ed8;
+        }
+
+        #formMessage {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 800px) {
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .nav-container {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .features,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 70vh;
+            }
+
+            section {
+                padding: 50px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="nav-container">
+
+            <a class="logo" href="#home">
+                HTML5 Project
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="#home">Trang chủ</a></li>
+                    <li><a href="#about">Giới thiệu</a></li>
+                    <li><a href="#features">Tính năng</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+            </nav>
+
+            <button id="themeButton" type="button">
+                🌙 Dark
+            </button>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <h1>My HTML5 Website</h1>
+
+                <p>
+                    Một website hiện đại được xây dựng bằng
+                    HTML5, CSS3 và JavaScript.
+                </p>
+
+                <a class="button" href="#about">
+                    Khám phá dự án
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+        <section id="about">
+
+            <div class="section-title">
+                <h2>Giới thiệu dự án</h2>
+                <p>Website được xây dựng để thể hiện kỹ năng phát triển web.</p>
+            </div>
+
+            <div class="about">
+
+                <div class="about-image" aria-label="HTML5">
+                    &lt;/&gt;
+                </div>
+
+                <div class="about-text">
+
+                    <h3>HTML5 Responsive Website</h3>
+
+                    <p>
+                        Đây là một dự án website sử dụng HTML5 semantic,
+                        CSS3 và JavaScript nhằm tạo ra một giao diện
+                        đẹp, hiện đại và dễ sử dụng.
+                    </p>
+
+                    <p>
+                        Website có thể hoạt động trên máy tính,
+                        tablet và điện thoại.
+                    </p>
+
+                    <p>
+                        Mã nguồn được tổ chức rõ ràng để dễ đọc,
+                        chỉnh sửa và phát triển thêm.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FEATURES ================= -->
+        <section id="features">
+
+            <div class="section-title">
+                <h2>4 tính năng bổ sung</h2>
+                <p>Các tính năng được thêm bằng JavaScript.</p>
+            </div>
+
+            <div class="features">
+
+                <article class="feature">
+
+                    <div class="feature-icon">🌙</div>
+
+                    <h3>Dark Mode</h3>
+
+                    <p>
+                        Chuyển đổi giữa giao diện sáng và tối.
+                    </p>
+
+                </article>
+
+
+                <article class="feature">
+
+                    <div class="feature-icon">📱</div>
+
+                    <h3>Responsive</h3>
+
+                    <p>
+                        Tự động thích ứng với nhiều kích thước màn hình.
+                    </p>
+
+                </article>
+
+
+                <article class="feature">
+
+                    <div class="feature-icon">🖼️</div>
+
+                    <h3>Lightbox</h3>
+
+                    <p>
+                        Nhấn vào hình ảnh để xem ảnh lớn.
+                    </p>
+
+                </article>
+
+
+                <article class="feature">
+
+                    <div class="feature-icon">📋</div>
+
+                    <h3>Form Validation</h3>
+
+                    <p>
+                        Kiểm tra dữ liệu và lưu tên người dùng.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= GALLERY ================= -->
+        <section id="gallery">
+
+            <div class="section-title">
+
+                <h2>Project Gallery</h2>
+
+                <p>
+                    Một số hình ảnh minh họa cho dự án.
+                </p>
+
+            </div>
+
+            <div class="gallery">
+
+                <div class="gallery-item">
+                    <img
+                        src="https://picsum.photos/id/1/800/600"
+                        alt="Laptop làm việc"
+                    >
+                </div>
+
+                <div class="gallery-item">
+                    <img
+                        src="https://picsum.photos/id/20/800/600"
+                        alt="Bàn làm việc"
+                    >
+                </div>
+
+                <div class="gallery-item">
+                    <img
+                        src="https://picsum.photos/id/48/800/600"
+                        alt="Thiết kế website"
+                    >
+                </div>
+
+                <div class="gallery-item">
+                    <img
+                        src="https://picsum.photos/id/60/800/600"
+                        alt="Không gian làm việc"
+                    >
+                </div>
+
+                <div class="gallery-item">
+                    <img
+                        src="https://picsum.photos/id/180/800/600"
+                        alt="Công nghệ"
+                    >
+                </div>
+
+                <div class="gallery-item">
+                    <img
+                        src="https://picsum.photos/id/201/800/600"
+                        alt="Máy tính"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROJECT DETAILS ================= -->
+        <section id="project">
+
+            <div class="section-title">
+                <h2>Project Details</h2>
+            </div>
+
+            <div class="project-info">
+
+                <h3>Công nghệ sử dụng</h3>
+
+                <ul>
+                    <li>HTML5 Semantic Elements</li>
+                    <li>CSS3 Flexbox & Grid</li>
+                    <li>CSS Media Queries</li>
+                    <li>JavaScript ES6</li>
+                    <li>Local Storage API</li>
+                    <li>Responsive Web Design</li>
+                </ul>
+
+                <br>
+
+                <h3>W3C Validation</h3>
+
+                <p>
+                    Website sử dụng cấu trúc HTML5 semantic và
+                    các thuộc tính chuẩn. Có thể kiểm tra mã nguồn
+                    bằng W3C Markup Validation Service trước khi
+                    nộp bài.
+                </p>
+
+                <br>
+
+                <h3>Responsive Design</h3>
+
+                <p>
+                    CSS Media Queries được sử dụng để thay đổi
+                    bố cục khi kích thước màn hình thay đổi.
+                    Website hỗ trợ desktop, tablet và mobile.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACT ================= -->
+        <section id="contact">
+
+            <div class="section-title">
+
+                <h2>Liên hệ</h2>
+
+                <p>
+                    Hãy gửi thông tin của bạn.
+                </p>
+
+            </div>
+
+            <div class="contact-box">
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Họ và tên
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Nhập họ tên"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="example@email.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="message">
+                            Nội dung
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Nhập nội dung..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        class="submit-button"
+                        type="submit"
+                    >
+                        Gửi thông tin
+                    </button>
+
+                    <p id="formMessage"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div
+        class="lightbox"
+        id="lightbox"
+        role="dialog"
+        aria-label="Image preview"
+    >
+
+        <button
+            class="close-lightbox"
+            id="closeLightbox"
+            type="button"
+            aria-label="Đóng"
+        >
+            &times;
+        </button>
+
+        <img
+            id="lightboxImage"
+            src=""
+            alt="Ảnh phóng to"
+        >
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+
+        <p>
+            &copy; 2026 My HTML5 Project
+        </p>
+
+        <p>
+            Built with HTML5, CSS3 and JavaScript.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        /* =========================================
+           DARK MODE
+        ========================================= */
+
+        const themeButton = document.getElementById("themeButton");
+
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "dark") {
+            document.body.classList.add("dark");
+            themeButton.textContent = "☀️ Light";
+        }
+
+        themeButton.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark");
+
+            const darkMode =
+                document.body.classList.contains("dark");
+
+            if (darkMode) {
+
+                themeButton.textContent = "☀️ Light";
+
+                localStorage.setItem("theme", "dark");
+
+            } else {
+
+                themeButton.textContent = "🌙 Dark";
+
+                localStorage.setItem("theme", "light");
+            }
+
+        });
+
+
+        /* =========================================
+           LIGHTBOX
+        ========================================= */
+
+        const galleryItems =
+            document.querySelectorAll(".gallery-item");
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const lightboxImage =
+            document.getElementById("lightboxImage");
+
+        const closeLightbox =
+            document.getElementById("closeLightbox");
+
+
+        galleryItems.forEach(function (item) {
+
+            item.addEventListener("click", function () {
+
+                const image =
+                    item.querySelector("img");
+
+                lightboxImage.src = image.src;
+                lightboxImage.alt = image.alt;
+
+                lightbox.classList.add("active");
+
+            });
+
+        });
+
+
+        closeLightbox.addEventListener("click", function () {
+
+            lightbox.classList.remove("active");
+
+        });
+
+
+        lightbox.addEventListener("click", function (event) {
+
+            if (event.target === lightbox) {
+
+                lightbox.classList.remove("active");
+
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                lightbox.classList.remove("active");
+
+            }
+
+        });
+
+
+        /* =========================================
+           CONTACT FORM
+        ========================================= */
+
+        const contactForm =
+            document.getElementById("contactForm");
+
+        const formMessage =
+            document.getElementById("formMessage");
+
+
+        contactForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const message =
+                document.getElementById("message").value.trim();
+
+
+            if (!name || !email || !message) {
+
+                formMessage.textContent =
+                    "Vui lòng điền đầy đủ thông tin.";
+
+                formMessage.style.color = "#dc2626";
+
+                return;
+            }
+
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (!emailPattern.test(email)) {
+
+                formMessage.textContent =
+                    "Email không hợp lệ.";
+
+                formMessage.style.color = "#dc2626";
+
+                return;
+            }
+
+
+            localStorage.setItem(
+                "visitorName",
+                name
+            );
+
+
+            formMessage.textContent =
+                "Gửi thông tin thành công! Cảm ơn " +
+                name + ".";
+
+            formMessage.style.color = "#16a34a";
+
+            contactForm.reset();
+
+        });
+
+
+        /* =========================================
+           WELCOME MESSAGE FROM LOCAL STORAGE
+        ========================================= */
+
+        const previousName =
+            localStorage.getItem("visitorName");
+
+        if (previousName) {
+
+            console.log(
+                "Welcome back, " + previousName + "!"
+            );
+
+        }
+    </script>
+
+</body>
+</html>
